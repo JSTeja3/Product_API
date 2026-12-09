@@ -8,7 +8,7 @@ using Product_API.Data;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
-using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi;
 
 DotNetEnv.Env.Load();
 
@@ -65,20 +65,12 @@ builder.Services.AddSwaggerGen(options =>
         Description = "Enter JWT token."
     });
 
-    options.AddSecurityRequirement(new OpenApiSecurityRequirement
-    {
+    options.AddSecurityRequirement(document =>
+        new OpenApiSecurityRequirement
         {
-            new OpenApiSecurityScheme
-            {
-                Reference = new OpenApiReference
-                {
-                    Type = ReferenceType.SecurityScheme,
-                    Id = "Bearer"
-                }
-            },
-            new string[] {}
-        }
-    });
+            [new OpenApiSecuritySchemeReference("Bearer", document)] = []
+        });
+
 });
 
 var app = builder.Build();
