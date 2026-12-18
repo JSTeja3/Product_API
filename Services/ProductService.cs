@@ -109,7 +109,7 @@ namespace Product_API.Services
 
         public async Task<GetProductResponse> UpdateAsync(string productId, UpdateProductRequest request)
         {
-            if (request.ProductName == null && request.Quantity == null && request.Quantity == null)
+            if (request.ProductName == null && request.Category == null && request.Quantity == null)
             {
                 throw new BadRequestException(
                     "At least one field must be provided for update.");

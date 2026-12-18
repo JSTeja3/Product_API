@@ -27,7 +27,7 @@ namespace Product_API.Controllers
             //throw new InvalidOperationException("Database connection timeout");
         }
 
-        //[Authorize(Roles="Admin")]
+        [Authorize]
         [HttpPost]
         public async Task<IActionResult> CreateAsync(CreateProductRequest request)
         {
